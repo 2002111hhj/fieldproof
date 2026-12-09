@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FieldProof — a public notebook for field science</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #faf7f1;
+    color: #26231e;
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    animation: fadein 0.4s ease-in;
+  }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 28px; }
+
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+
+  /* Masthead */
+  .masthead {
+    padding: 56px 0 26px;
+    border-bottom: 3px double #26231e;
+    margin-bottom: 40px;
+  }
+  .masthead h1 {
+    font-size: 44px;
+    margin: 0 0 10px;
+    letter-spacing: -0.5px;
+    position: relative;
+    display: inline-block;
+  }
+  .masthead h1::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 3px;
+    background: #b4551f;
+    margin-top: 10px;
+  }
+  .masthead .tagline {
+    font-size: 17px;
+    color: #6f6a5e;
+    margin: 0 0 16px;
+    max-width: 640px;
+  }
+  .realmline {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: #6f6a5e;
+    word-break: break-all;
+    line-height: 1.5;
+  }
+
+  /* Sections */
+  section { margin-bottom: 44px; }
+  .sectitle {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #26231e;
+    margin: 0 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #d8d2c4;
+    font-weight: 700;
+  }
+  .prose p { margin: 0 0 16px; }
+  .prose p:last-child { margin-bottom: 0; }
+
+  /* Board */
+  .status {
+    font-size: 13px;
+    color: #6f6a5e;
+    font-style: italic;
+    margin: 0 0 22px;
+  }
+  .stats {
+    display: flex;
+    border-top: 1px solid #d8d2c4;
+    border-bottom: 1px solid #d8d2c4;
+    margin-bottom: 30px;
+  }
+  .stat {
+    flex: 1;
+    padding: 18px 20px;
+    border-right: 1px solid #d8d2c4;
+  }
+  .stat:last-child { border-right: none; }
+  .stat .num {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.1;
+    display: block;
+  }
+  .stat .lbl {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #6f6a5e;
+    display: block;
+    margin-top: 4px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  thead th {
+    text-align: left;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #6f6a5e;
+    font-weight: 700;
+    padding: 8px 10px;
+    border-bottom: 1px solid #26231e;
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #d8d2c4;
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: 1px solid #d8d2c4; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .rank { color: #6f6a5e; width: 26px; }
+  .obs-name { font-weight: 600; }
+  .addr {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    color: #6f6a5e;
+  }
+  td.num { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+
+  .subhead {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 34px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #d8d2c4;
+  }
+
+  /* Observations */
+  #observations {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  #observations li {
+    padding: 10px 0;
+    border-bottom: 1px solid #d8d2c4;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  #observations li:first-child { border-top: 1px solid #d8d2c4; }
+  .obs-id { color: #6f6a5e; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; margin-right: 6px; }
+  .obs-cat { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; color: #b4551f; margin-right: 6px; }
+  .obs-title { color: #26231e; }
+  .obs-value { color: #26231e; }
+  .obs-att { color: #6f6a5e; font-style: italic; }
+  .obs-meta { display: block; margin-top: 2px; padding-left: 0; }
+
+  /* Steps */
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li {
+    margin: 0 0 22px;
+    padding-left: 42px;
+    position: relative;
+  }
+  .steps li:last-child { margin-bottom: 0; }
+  .steps li .stepnum {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #b4551f;
+  }
+  .steps .term {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 16px;
+    margin-right: 8px;
+  }
+  .steps p { margin: 2px 0 0; color: #26231e; }
+
+  /* Code */
+  pre {
+    background: transparent;
+    border: 1px solid #d8d2c4;
+    padding: 18px 20px;
+    overflow-x: auto;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: #26231e;
+    margin: 0;
+    white-space: pre;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid #d8d2c4;
+    margin-top: 52px;
+    padding: 26px 0 60px;
+  }
+  .links {
+    font-size: 14px;
+    margin: 0 0 10px;
+  }
+  .links a { color: #26231e; text-decoration: none; border-bottom: 1px solid #d8d2c4; }
+  .links a:hover { color: #b4551f; border-bottom-color: #b4551f; }
+  .links .sep { color: #6f6a5e; margin: 0 8px; }
+  .fineprint {
+    font-size: 12.5px;
+    color: #6f6a5e;
+    margin: 0;
+  }
+
+  a { color: #26231e; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 18px; }
+    .masthead h1 { font-size: 34px; }
+    .stats { flex-direction: column; }
+    .stat {
+      border-right: none;
+      border-bottom: 1px solid #d8d2c4;
+      padding: 14px 4px;
+    }
+    .stat:last-child { border-bottom: none; }
+    .stat .num { font-size: 30px; }
+    table { font-size: 12.5px; }
+    thead th { font-size: 10px; padding: 6px 6px; }
+    tbody td { padding: 8px 6px; }
+    .addr { font-size: 11px; }
+    td.num { font-size: 12px; }
+    #observations li { font-size: 13.5px; }
+    pre { font-size: 11.5px; padding: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <h1>FieldProof</h1>
+    <p class="tagline">A public notebook for field science — observations recorded on Gno.land, attested by other researchers.</p>
+    <p class="realmline">Realm gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3 · Onyx testnet</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="prose">
+    <p>I work on biological nitrogen fixation. The measurements behind that work — root nodule counts, soil nitrogen, pH, moisture, biomass — usually end up scattered across field notebooks, spreadsheets and lab chat groups. Once a number leaves the field, it is hard to say who measured it, or whether anyone ever checked it.</p>
+    <p>FieldProof is a shared notebook for those numbers. Each reading is recorded on Gno.land under the observer's name, together with a hash of the evidence behind it, and other observers can attest to the readings they have verified. There are no tokens and no fees. It is a registry, not a market.</p>
+  </section>
+
+  <section>
+    <h2 class="sectitle">The board</h2>
+    <p class="status" id="board-status">Snapshot from 9 Dec 2026 — the live board may have moved on since.</p>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="num" id="stat-observers">4</span>
+        <span class="lbl">Observers</span>
+      </div>
+      <div class="stat">
+        <span class="num" id="stat-observations">6</span>
+        <span class="lbl">Observations</span>
+      </div>
+      <div class="stat">
+        <span class="num" id="stat-attestations">10</span>
+        <span class="lbl">Attestations</span>
+      </div>
+    </div>
+
+    <table id="leaderboard">
+      <thead>
+        <tr>
+          <th class="rank">#</th>
+          <th>Observer</th>
+          <th>Address</th>
+          <th class="num">Attestations</th>
+          <th class="num">Observations</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="rank">1</td>
+          <td class="obs-name">Hanjun He</td>
+          <td><span class="addr" title="g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0">g1j4nfar6c…7vv0</span></td>
+          <td class="num">4</td>
+          <td class="num">2</td>
+        </tr>
+        <tr>
+          <td class="rank">2</td>
+          <td class="obs-name">L. Wei</td>
+          <td><span class="addr" title="g1auyrv4ajfxpmmcmyz4tte0ak4aych7thgafars">g1auyrv4aj…fars</span></td>
+          <td class="num">3</td>
+          <td class="num">2</td>
+        </tr>
+        <tr>
+          <td class="rank">3</td>
+          <td class="obs-name">M. Chen</td>
+          <td><span class="addr" title="g1ylya87lfc3j02f7u8y58mjsxgff6ps6ukdgwjr">g1ylya87lf…gwjr</span></td>
+          <td class="num">2</td>
+          <td class="num">1</td>
+        </tr>
+        <tr>
+          <td class="rank">4</td>
+          <td class="obs-name">R. Diaz</td>
+          <td><span class="addr" title="g1wdveusdz68qetzth0c98zmgdft28c9r2fxzexq">g1wdveusdz…zexq</span></td>
+          <td class="num">1</td>
+          <td class="num">1</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="subhead">Recent observations</h3>
+    <ul id="observations">
+      <li>
+        <span class="obs-id">#6</span><span class="obs-cat">[soil_moisture]</span><span class="obs-title">Wheat plot 2, probe depth 20cm</span> — <span class="obs-value">21.8 % volumetric</span> · <span class="obs-att">1 attestation</span>
+      </li>
+      <li>
+        <span class="obs-id">#5</span><span class="obs-cat">[biomass]</span><span class="obs-title">Wheat plot 2, above-ground biomass at harvest</span> — <span class="obs-value">812 g/m2 dry weight</span> · <span class="obs-att">2 attestations</span>
+      </li>
+      <li>
+        <span class="obs-id">#4</span><span class="obs-cat">[soil_ph]</span><span class="obs-title">Soybean plot 3 topsoil pH</span> — <span class="obs-value">6.7 pH</span> · <span class="obs-att">2 attestations</span>
+      </li>
+      <li>
+        <span class="obs-id">#3</span><span class="obs-cat">[soil_nitrogen]</span><span class="obs-title">Soil total N, soybean plot 3 topsoil</span> — <span class="obs-value">1.82 g/kg</span> · <span class="obs-att">2 attestations</span>
+      </li>
+      <li>
+        <span class="obs-id">#2</span><span class="obs-cat">[soil_moisture]</span><span class="obs-title">Maize plot 1, probe depth 20cm</span> — <span class="obs-value">23.4 % volumetric</span> · <span class="obs-att">1 attestation</span>
+      </li>
+      <li>
+        <span class="obs-id">#1</span><span class="obs-cat">[nodule_count]</span><span class="obs-title">Soybean plot 3, week 6 nodules</span> — <span class="obs-value">47 nodules per plant</span> · <span class="obs-att">2 attestations</span>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="sectitle">How it works</h2>
+    <ol class="steps">
+      <li>
+        <span class="stepnum">1.</span>
+        <span class="term">Register</span>
+        <p>An observer registers a name and affiliation against their address. One profile per address.</p>
+      </li>
+      <li>
+        <span class="stepnum">2.</span>
+        <span class="term">Record</span>
+        <p>A reading is logged with its category, value and unit, plus a hash of the evidence behind the number: a photo, a lab sheet, a CSV file.</p>
+      </li>
+      <li>
+        <span class="stepnum">3.</span>
+        <span class="term">Attest</span>
+        <p>Other observers vouch for readings they have checked. You cannot attest your own observation, and you cannot attest the same one twice. The realm enforces both rules.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 class="sectitle">Use it from the command line</h2>
+    <pre># register
+gnokey maketx call -pkgpath "gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3" \
+  -func RegisterObserver -args "Hanjun He" -args "Southwest Minzu University" \
+  -gas-fee 2000ugnot -gas-wanted 2000000 -chainid onyx-1 \
+  -remote https://rpc.onyx.testnets.gno.land:443 &lt;key&gt;
+
+# record an observation
+gnokey maketx call -pkgpath "gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3" \
+  -func RecordObservation -args "nodule_count" -args "Soybean plot 3, week 6" \
+  -args "Chengdu" -args "47" -args "nodules per plant" -args "e3b0c44298fc1c149afbf4c8996fb924" \
+  -gas-fee 2000ugnot -gas-wanted 2000000 -chainid onyx-1 \
+  -remote https://rpc.onyx.testnets.gno.land:443 &lt;key&gt;</pre>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="links">
+      <a href="https://onyx.testnets.gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3">Live board</a><span class="sep">·</span><a href="https://github.com/2002111hhj/fieldproof">GitHub</a><span class="sep">·</span><a href="https://youtu.be/FCEGCB1yvrI">Demo video</a>
+    </p>
+    <p class="fineprint">Built for the Gnome Tavern Hackathon on DoraHacks. Testnet only — the GNOT here is not worth anything.</p>
+  </div>
+</footer>
+
+<script type="text/plain" id="snapshot-md"># FieldProof — Field Observation Registry
+
+A decentralized registry for field observations in nitrogen-fixation and soil research.
+Record, share, and attest real-world measurements with confidence.
+
+## Stats
+Observers: 4
+Observations: 6
+Attestations: 10
+
+## Top Observers
+1. Hanjun He (g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0) - 4 attestations, 2 observations
+2. L. Wei (g1auyrv4ajfxpmmcmyz4tte0ak4aych7thgafars) - 3 attestations, 2 observations
+3. M. Chen (g1ylya87lfc3j02f7u8y58mjsxgff6ps6ukdgwjr) - 2 attestations, 1 observations
+4. R. Diaz (g1wdveusdz68qetzth0c98zmgdft28c9r2fxzexq) - 1 attestations, 1 observations
+
+## Recent Observations
+#6 [soil_moisture] Wheat plot 2, probe depth 20cm by g1wdveusdz68qetzth0c98zmgdft28c9r2fxzexq - 21.8 % volumetric (1 attestations)
+#5 [biomass] Wheat plot 2, above-ground biomass at harvest by g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0 - 812 g/m2 dry weight (2 attestations)
+#4 [soil_ph] Soybean plot 3 topsoil pH by g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0 - 6.7 pH (2 attestations)
+#3 [soil_nitrogen] Soil total N, soybean plot 3 topsoil by g1ylya87lfc3j02f7u8y58mjsxgff6ps6ukdgwjr - 1.82 g/kg (2 attestations)
+#2 [soil_moisture] Maize plot 1, probe depth 20cm by g1auyrv4ajfxpmmcmyz4tte0ak4aych7thgafars - 23.4 % volumetric (1 attestations)
+#1 [nodule_count] Soybean plot 3, week 6 nodules by g1auyrv4ajfxpmmcmyz4tte0ak4aych7thgafars - 47 nodules per plant (2 attestations)
+
+## How to use
+- `RegisterObserver(cur realm, name, affiliation string)`
+- `RecordObservation(cur realm, category, title, region, value, unit, dataHash string) int`
+- `AttestObservation(cur realm, id int, note string)`</script>
+<script>(function () {
+  'use strict';
+
+  function parseBoard(md) {
+    if (typeof md !== 'string') return null;
+    var sections = {};
+    var current = null;
+    var lines = md.split(/\r?\n/);
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (/^##\s+/.test(line)) {
+        current = line.replace(/^##\s+/, '').trim();
+        sections[current] = [];
+      } else if (current) {
+        sections[current].push(line);
+      }
+    }
+    if (!sections['Stats']) return null;
+    var stats = { observers: 0, observations: 0, attestations: 0 };
+    var foundStat = false;
+    sections['Stats'].forEach(function (l) {
+      var m = /^(Observers|Observations|Attestations):\s*(\d+)/.exec(l.trim());
+      if (m) {
+        var key = m[1].toLowerCase();
+        stats[key] = parseInt(m[2], 10);
+        foundStat = true;
+      }
+    });
+    if (!foundStat) return null;
+
+    var observers = [];
+    (sections['Top Observers'] || []).forEach(function (l) {
+      var m = /^(\d+)\.\s+(.+?)\s+\((g1[a-z0-9]+)\)\s+-\s+(\d+)\s+attestations?,\s+(\d+)\s+observations?/i.exec(l.trim());
+      if (m) {
+        observers.push({
+          rank: parseInt(m[1], 10),
+          name: m[2].trim(),
+          address: m[3],
+          attestations: parseInt(m[4], 10),
+          observations: parseInt(m[5], 10)
+        });
+      }
+    });
+
+    var observations = [];
+    (sections['Recent Observations'] || []).forEach(function (l) {
+      var t = l.trim();
+      if (!/^#\d+/.test(t)) return;
+      var head = /^#(\d+)\s+\[([^\]]+)\]\s+(.*)$/.exec(t);
+      if (!head) return;
+      var id = parseInt(head[1], 10);
+      var category = head[2];
+      var rest = head[3];
+      var byMatch = /\s+by\s+(g1[a-z0-9]+)\s+-\s+/.exec(rest);
+      if (!byMatch) return;
+      var title = rest.slice(0, byMatch.index).trim();
+      var by = byMatch[1];
+      var after = rest.slice(byMatch.index + byMatch[0].length);
+      var attMatch = /\s*\((\d+)\s+attestations?\)\s*$/.exec(after);
+      if (!attMatch) return;
+      var valueUnit = after.slice(0, attMatch.index).trim();
+      var attestations = parseInt(attMatch[1], 10);
+      observations.push({
+        id: id,
+        category: category,
+        title: title,
+        by: by,
+        valueUnit: valueUnit,
+        attestations: attestations
+      });
+    });
+
+    return { stats: stats, observers: observers, observations: observations };
+  }
+
+  function shortAddr(a) {
+    if (!a) return '';
+    return a.length > 16 ? a.slice(0, 10) + '\u2026' + a.slice(-4) : a;
+  }
+
+  function setText(id, text) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = String(text);
+  }
+
+  function renderBoard(data) {
+    if (!data) return;
+    setText('stat-observers', data.stats.observers);
+    setText('stat-observations', data.stats.observations);
+    setText('stat-attestations', data.stats.attestations);
+
+    var lb = document.getElementById('leaderboard');
+    if (lb) {
+      var tbody = lb.querySelector('tbody');
+      if (tbody) {
+        while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+        data.observers.forEach(function (o) {
+          var tr = document.createElement('tr');
+          var rank = document.createElement('td');
+          rank.textContent = String(o.rank);
+          rank.className = 'rank';
+          var name = document.createElement('td');
+          name.textContent = o.name;
+          name.className = 'obs-name';
+          var addr = document.createElement('td');
+          var addrSpan = document.createElement('span');
+          addrSpan.className = 'addr';
+          addrSpan.textContent = shortAddr(o.address);
+          addrSpan.title = o.address;
+          addr.appendChild(addrSpan);
+          var att = document.createElement('td');
+          att.textContent = String(o.attestations);
+          att.className = 'num';
+          var obs = document.createElement('td');
+          obs.textContent = String(o.observations);
+          obs.className = 'num';
+          tr.appendChild(rank);
+          tr.appendChild(name);
+          tr.appendChild(addr);
+          tr.appendChild(att);
+          tr.appendChild(obs);
+          tbody.appendChild(tr);
+        });
+      }
+    }
+
+    var ul = document.getElementById('observations');
+    if (ul) {
+      while (ul.firstChild) ul.removeChild(ul.firstChild);
+      data.observations.forEach(function (o) {
+        var li = document.createElement('li');
+        var sId = document.createElement('span');
+        sId.className = 'obs-id';
+        sId.textContent = '#' + o.id;
+        var sCat = document.createElement('span');
+        sCat.className = 'obs-cat';
+        sCat.textContent = '[' + o.category + ']';
+        var sTitle = document.createElement('span');
+        sTitle.className = 'obs-title';
+        sTitle.textContent = o.title;
+        var sVal = document.createElement('span');
+        sVal.className = 'obs-value';
+        sVal.textContent = o.valueUnit;
+        var sAtt = document.createElement('span');
+        sAtt.className = 'obs-att';
+        sAtt.textContent = o.attestations === 1 ? '1 attestation' : o.attestations + ' attestations';
+
+        li.appendChild(sId);
+        li.appendChild(sCat);
+        li.appendChild(sTitle);
+        li.appendChild(document.createTextNode(' \u2014 '));
+        li.appendChild(sVal);
+        li.appendChild(document.createTextNode(' \u00B7 '));
+        li.appendChild(sAtt);
+        ul.appendChild(li);
+      });
+    }
+  }
+
+  function b64ToUtf8(b64) {
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    if (typeof TextDecoder !== 'undefined') {
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+    var out = '';
+    for (var j = 0; j < bytes.length; j++) out += String.fromCharCode(bytes[j]);
+    try { return decodeURIComponent(escape(out)); } catch (e) { return out; }
+  }
+
+  function extractPayload(resp) {
+    if (!resp) return null;
+    var r = resp.result && resp.result.response ? resp.result.response : null;
+    if (!r) return null;
+    if (r.ResponseBase && r.ResponseBase.Data) return r.ResponseBase.Data;
+    if (r.Data) return r.Data;
+    if (r.Value) return r.Value;
+    if (r.value) return r.value;
+    return null;
+  }
+
+  function setStatus(txt) {
+    var el = document.getElementById('board-status');
+    if (el) el.textContent = txt;
+  }
+
+  var SNAPSHOT_MSG = 'Snapshot from 9 Dec 2026 \u2014 the live board may have moved on since.';
+  var LIVE_MSG = 'Live from the Onyx testnet \u00B7 updated just now';
+
+  function liveFetch() {
+    try {
+      var plain = 'gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3:';
+      var b64 = btoa(plain);
+      var body = JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'abci_query',
+        params: { path: 'vm/qrender', data: b64 }
+      });
+      fetch('https://rpc.onyx.testnets.gno.land:443', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: body
+      }).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      }).then(function (json) {
+        var payload = extractPayload(json);
+        if (!payload) throw new Error('no payload');
+        var text = b64ToUtf8(payload);
+        var parsed = parseBoard(text);
+        if (!parsed) throw new Error('parse failed');
+        renderBoard(parsed);
+        setStatus(LIVE_MSG);
+      }).catch(function () {
+        setStatus(SNAPSHOT_MSG);
+      });
+    } catch (e) {
+      setStatus(SNAPSHOT_MSG);
+    }
+  }
+
+  function init() {
+    try { liveFetch(); } catch (e) { setStatus(SNAPSHOT_MSG); }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();</script>
+
+</body>
+</html>
