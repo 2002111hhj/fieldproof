@@ -2,6 +2,8 @@
 
 A field-observation registry on Gno.land, built for the Gnome Tavern Hackathon.
 
+**Showcase page:** https://2002111hhj.github.io/fieldproof/ — the live board in a readable page (stats, leaderboard, latest observations, pulled from the chain).
+
 ## Why this exists
 
 Field data in biological nitrogen fixation research — root nodule counts, soil nitrogen, pH, moisture, biomass — is usually scattered across notebooks, spreadsheets and lab chat groups. Once a number leaves the field, nobody can tell who measured it, where, or whether anyone ever checked it.
