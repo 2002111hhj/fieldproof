@@ -3,400 +3,324 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FieldProof — a public notebook for field science</title>
+<title>FieldProof — Field measurements, on the record.</title>
 <style>
-  * { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
-    background: #faf7f1;
-    color: #26231e;
+    background: #ffffff;
+    color: #1a1a1a;
     font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    line-height: 1.6;
     font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-    animation: fadein 0.4s ease-in;
-  }
-  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
-
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 28px; }
-
-  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
-
-  /* Masthead */
-  .masthead {
-    padding: 56px 0 26px;
-    border-bottom: 3px double #26231e;
-    margin-bottom: 40px;
-  }
-  .masthead h1 {
-    font-size: 44px;
-    margin: 0 0 10px;
-    letter-spacing: -0.5px;
-    position: relative;
-    display: inline-block;
-  }
-  .masthead h1::after {
-    content: "";
-    display: block;
-    width: 64px;
-    height: 3px;
-    background: #b4551f;
-    margin-top: 10px;
-  }
-  .masthead .tagline {
-    font-size: 17px;
-    color: #6f6a5e;
-    margin: 0 0 16px;
-    max-width: 640px;
-  }
-  .realmline {
-    font-family: ui-monospace, Menlo, Consolas, monospace;
-    font-size: 12px;
-    color: #6f6a5e;
-    word-break: break-all;
     line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #177245; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: #ffffff;
+    border-bottom: 1px solid #e4e7e4;
+  }
+  .topbar-inner {
+    max-width: 1120px; margin: 0 auto; padding: 0 24px;
+    height: 64px; display: flex; align-items: center; gap: 20px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; }
+  .brand-mark { width: 12px; height: 12px; background: #177245; border-radius: 2px; flex: none; }
+  .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14px; color: #3d4a42;
+    background: #f7f8f7; border: 1px solid #e4e7e4;
+    padding: 6px 12px; border-radius: 999px;
+    max-width: 480px;
+  }
+  .status-pill .dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #177245; flex: none;
+  }
+  .topbar-links { display: flex; gap: 20px; font-size: 15px; }
+  .topbar-links a { color: #1a1a1a; }
+  .topbar-links a:hover { color: #177245; }
+
+  /* Hero */
+  .hero { padding: 56px 0 8px; }
+  .hero h1 { font-size: 40px; font-weight: 700; line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.01em; }
+  .hero .subline { font-size: 18px; color: #5b665f; margin: 0 0 20px; max-width: 720px; }
+  .realm-path {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px; color: #7a857e; word-break: break-all; line-height: 1.6;
+  }
+  .realm-path .sep { color: #b9c2bb; padding: 0 4px; }
+
+  /* Stats band */
+  .stats-band {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    margin: 40px 0 8px;
+  }
+  .stat-card {
+    background: #f7f8f7; border: 1px solid #e4e7e4; border-radius: 10px;
+    padding: 24px 20px 20px;
+    transition: transform 220ms ease, box-shadow 220ms ease;
+  }
+  .stat-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+  .stat-value { font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+  .stat-label { font-size: 14px; color: #5b665f; margin-top: 10px; }
+
+  .why-line { margin: 20px 0 48px; font-size: 16px; color: #3d4a42; max-width: 760px; }
+
+  /* Main grid */
+  .main-grid {
+    display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 32px; align-items: start; margin-bottom: 64px;
+  }
+  .section-title { font-size: 24px; font-weight: 650; margin: 0 0 20px; letter-spacing: -0.01em; }
+
+  /* Section header with action link */
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 20px; }
+  .section-head .section-title { margin: 0; }
+  .section-action { font-size: 16px; color: #177245; white-space: nowrap; }
+  .section-action:hover { text-decoration: underline; }
+
+  /* Observation cards */
+  .obs-card {
+    border: 1px solid #e4e7e4; border-radius: 10px;
+    padding: 18px 20px 16px; margin-bottom: 12px; background: #ffffff;
+    transition: transform 220ms ease, box-shadow 220ms ease;
+  }
+  .obs-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+  .obs-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .obs-chips { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .chip {
+    display: inline-block; font-size: 14px; color: #3d4a42;
+    background: #f0f2f0; border-radius: 999px; padding: 3px 10px;
+  }
+  .obs-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px; color: #7a857e; white-space: nowrap;
+  }
+  .att-indicator { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #7a857e; white-space: nowrap; }
+  .att-dots { display: inline-flex; gap: 3px; }
+  .att-dot { width: 7px; height: 7px; border-radius: 50%; background: #177245; display: inline-block; }
+  .obs-value { display: flex; align-items: baseline; gap: 6px; margin-bottom: 10px; }
+  .obs-num { font-size: 32px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; }
+  .obs-unit { font-size: 16px; color: #7a857e; }
+  .obs-title { font-size: 16px; color: #1a1a1a; margin-bottom: 4px; }
+  .obs-addr {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px; color: #7a857e; word-break: break-all;
   }
 
-  /* Sections */
-  section { margin-bottom: 44px; }
-  .sectitle {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #26231e;
-    margin: 0 0 16px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #d8d2c4;
-    font-weight: 700;
+  /* Right panels */
+  .panel {
+    background: #fafafa; border: 1px solid #e4e7e4; border-radius: 10px;
+    padding: 20px; margin-bottom: 24px;
   }
-  .prose p { margin: 0 0 16px; }
-  .prose p:last-child { margin-bottom: 0; }
+  .panel .section-title { font-size: 20px; margin-bottom: 18px; }
 
-  /* Board */
-  .status {
-    font-size: 13px;
-    color: #6f6a5e;
-    font-style: italic;
-    margin: 0 0 22px;
-  }
-  .stats {
-    display: flex;
-    border-top: 1px solid #d8d2c4;
-    border-bottom: 1px solid #d8d2c4;
-    margin-bottom: 30px;
-  }
-  .stat {
-    flex: 1;
-    padding: 18px 20px;
-    border-right: 1px solid #d8d2c4;
-  }
-  .stat:last-child { border-right: none; }
-  .stat .num {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 36px;
-    font-weight: 700;
-    line-height: 1.1;
-    display: block;
-  }
-  .stat .lbl {
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #6f6a5e;
-    display: block;
-    margin-top: 4px;
-  }
+  .cat-row { display: grid; grid-template-columns: 108px 1fr 32px; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .cat-label { font-size: 14px; color: #3d4a42; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-track { background: #e9ece9; border-radius: 999px; height: 12px; overflow: hidden; }
+  .bar-fill { background: #177245; height: 100%; border-radius: 999px; width: 0; transition: width 600ms ease; }
+  .cat-count { font-size: 14px; color: #5b665f; text-align: right; }
 
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
+  .lb-row { display: grid; grid-template-columns: 22px 1fr; gap: 10px; margin-bottom: 16px; align-items: start; }
+  .lb-rank { font-size: 14px; color: #9aa39c; padding-top: 1px; }
+  .lb-main { min-width: 0; }
+  .lb-name-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .lb-name { font-size: 16px; font-weight: 600; }
+  .lb-meta { font-size: 14px; color: #7a857e; white-space: nowrap; }
+  .lb-addr {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px; color: #9aa39c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 2px 0 6px;
   }
-  thead th {
-    text-align: left;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #6f6a5e;
-    font-weight: 700;
-    padding: 8px 10px;
-    border-bottom: 1px solid #26231e;
-    white-space: nowrap;
-  }
-  tbody td {
-    padding: 9px 10px;
-    border-bottom: 1px solid #d8d2c4;
-    vertical-align: top;
-  }
-  tbody tr:last-child td { border-bottom: 1px solid #d8d2c4; }
-  .num { text-align: right; font-variant-numeric: tabular-nums; }
-  .rank { color: #6f6a5e; width: 26px; }
-  .obs-name { font-weight: 600; }
-  .addr {
-    font-family: ui-monospace, Menlo, Consolas, monospace;
-    font-size: 12.5px;
-    color: #6f6a5e;
-  }
-  td.num { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+  .lb-bar-track { background: #e9ece9; border-radius: 999px; height: 8px; overflow: hidden; }
+  .lb-bar-fill { background: #177245; height: 100%; border-radius: 999px; width: 0; transition: width 600ms ease; }
 
-  .subhead {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 15px;
-    font-weight: 700;
-    margin: 34px 0 12px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid #d8d2c4;
+  /* How it works */
+  .how-strip {
+    border-top: 1px solid #e4e7e4;
+    padding: 48px 0; margin-bottom: 8px;
   }
+  .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .step-num { font-size: 28px; font-weight: 700; color: #177245; line-height: 1; margin-bottom: 12px; }
+  .step-name { font-size: 18px; font-weight: 650; margin-bottom: 8px; }
+  .step-text { font-size: 16px; color: #5b665f; }
 
-  /* Observations */
-  #observations {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  /* CLI panel */
+  .cli-panel {
+    background: #f7f8f7; border: 1px solid #e4e7e4; border-radius: 10px;
+    padding: 28px; margin-bottom: 56px;
   }
-  #observations li {
-    padding: 10px 0;
-    border-bottom: 1px solid #d8d2c4;
-    font-size: 14.5px;
-    line-height: 1.55;
+  .cli-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+  .cli-head .section-title { margin: 0; font-size: 24px; }
+  .cli-note { font-size: 16px; color: #3d4a42; margin: 0 0 16px; }
+  .copy-btn {
+    font-family: inherit; font-size: 14px; color: #1a1a1a;
+    background: #ffffff; border: 1px solid #d5dad5; border-radius: 8px;
+    padding: 7px 14px; cursor: pointer;
+    transition: background 200ms ease, border-color 200ms ease, color 200ms ease;
   }
-  #observations li:first-child { border-top: 1px solid #d8d2c4; }
-  .obs-id { color: #6f6a5e; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; margin-right: 6px; }
-  .obs-cat { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; color: #b4551f; margin-right: 6px; }
-  .obs-title { color: #26231e; }
-  .obs-value { color: #26231e; }
-  .obs-att { color: #6f6a5e; font-style: italic; }
-  .obs-meta { display: block; margin-top: 2px; padding-left: 0; }
-
-  /* Steps */
-  .steps { list-style: none; margin: 0; padding: 0; }
-  .steps li {
-    margin: 0 0 22px;
-    padding-left: 42px;
-    position: relative;
-  }
-  .steps li:last-child { margin-bottom: 0; }
-  .steps li .stepnum {
-    position: absolute;
-    left: 0;
-    top: 0;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 20px;
-    font-weight: 700;
-    color: #b4551f;
-  }
-  .steps .term {
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight: 700;
-    font-size: 16px;
-    margin-right: 8px;
-  }
-  .steps p { margin: 2px 0 0; color: #26231e; }
-
-  /* Code */
+  .copy-btn:hover { border-color: #177245; color: #177245; }
+  .copy-btn.copied { background: #177245; border-color: #177245; color: #ffffff; }
   pre {
-    background: transparent;
-    border: 1px solid #d8d2c4;
-    padding: 18px 20px;
-    overflow-x: auto;
-    font-family: ui-monospace, Menlo, Consolas, monospace;
-    font-size: 12.5px;
-    line-height: 1.7;
-    color: #26231e;
-    margin: 0;
-    white-space: pre;
+    margin: 0; padding: 18px 20px;
+    background: #ffffff; border: 1px solid #e4e7e4; border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px; line-height: 1.7; color: #2a332d;
+    overflow-x: auto; white-space: pre; margin-bottom: 14px;
   }
+  pre:last-child { margin-bottom: 0; }
 
   /* Footer */
-  footer {
-    border-top: 1px solid #d8d2c4;
-    margin-top: 52px;
-    padding: 26px 0 60px;
-  }
-  .links {
-    font-size: 14px;
-    margin: 0 0 10px;
-  }
-  .links a { color: #26231e; text-decoration: none; border-bottom: 1px solid #d8d2c4; }
-  .links a:hover { color: #b4551f; border-bottom-color: #b4551f; }
-  .links .sep { color: #6f6a5e; margin: 0 8px; }
-  .fineprint {
-    font-size: 12.5px;
-    color: #6f6a5e;
-    margin: 0;
-  }
+  footer { border-top: 1px solid #e4e7e4; padding: 32px 0 56px; }
+  .footer-links { display: flex; gap: 24px; font-size: 15px; margin-bottom: 12px; flex-wrap: wrap; }
+  .footer-links a { color: #1a1a1a; }
+  .footer-links a:hover { color: #177245; }
+  .footer-note { font-size: 14px; color: #7a857e; }
 
-  a { color: #26231e; }
-
-  @media (max-width: 640px) {
-    .wrap { padding: 0 18px; }
-    .masthead h1 { font-size: 34px; }
-    .stats { flex-direction: column; }
-    .stat {
-      border-right: none;
-      border-bottom: 1px solid #d8d2c4;
-      padding: 14px 4px;
-    }
-    .stat:last-child { border-bottom: none; }
-    .stat .num { font-size: 30px; }
-    table { font-size: 12.5px; }
-    thead th { font-size: 10px; padding: 6px 6px; }
-    tbody td { padding: 8px 6px; }
-    .addr { font-size: 11px; }
-    td.num { font-size: 12px; }
-    #observations li { font-size: 13.5px; }
-    pre { font-size: 11.5px; padding: 14px; }
+  @media (max-width: 820px) {
+    .hero h1 { font-size: 32px; }
+    .stats-band { grid-template-columns: repeat(2, 1fr); }
+    .stat-value { font-size: 44px; }
+    .main-grid { grid-template-columns: 1fr; }
+    .how-grid { grid-template-columns: 1fr; gap: 24px; }
+    .topbar-inner { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 0; gap: 12px; }
+    .topbar-right { flex-wrap: wrap; width: 100%; }
+    .topbar-links { display: flex; gap: 16px; font-size: 15px; }
+    .status-pill { order: 3; flex: 0 0 100%; width: 100%; max-width: none; font-size: 14px; margin-bottom: 12px; }
+    .cat-row { grid-template-columns: 96px 1fr 28px; }
+    .cli-head { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 0 16px; }
+    .topbar-inner { padding: 12px 16px 0; }
+    .hero h1 { font-size: 28px; }
   }
 </style>
 </head>
 <body>
 
-<header class="masthead">
-  <div class="wrap">
-    <h1>FieldProof</h1>
-    <p class="tagline">A public notebook for field science — observations recorded on Gno.land, attested by other researchers.</p>
-    <p class="realmline">Realm gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3 · Onyx testnet</p>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="brand-mark"></span>FieldProof</div>
+    <div class="topbar-right">
+      <div class="status-pill" id="board-status"><span class="dot"></span><span class="status-text">Loading board…</span></div>
+      <nav class="topbar-links">
+        <a href="https://onyx.testnets.gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3" target="_blank" rel="noopener">Live board</a>
+        <a href="https://github.com/2002111hhj/fieldproof" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://youtu.be/FCEGCB1yvrI" target="_blank" rel="noopener">Demo video</a>
+      </nav>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
-
-  <section class="prose">
-    <p>I work on biological nitrogen fixation. The measurements behind that work — root nodule counts, soil nitrogen, pH, moisture, biomass — usually end up scattered across field notebooks, spreadsheets and lab chat groups. Once a number leaves the field, it is hard to say who measured it, or whether anyone ever checked it.</p>
-    <p>FieldProof is a shared notebook for those numbers. Each reading is recorded on Gno.land under the observer's name, together with a hash of the evidence behind it, and other observers can attest to the readings they have verified. There are no tokens and no fees. It is a registry, not a market.</p>
+<main>
+  <section class="hero wrap">
+    <h1>Field measurements, on the record.</h1>
+    <p class="subline">Researchers log soil and crop readings on Gno.land. Other observers attest the ones they have checked. No project token. Writes need Onyx testnet gas, free from the faucet.</p>
+    <div class="realm-path">gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3<span class="sep">·</span>Onyx testnet</div>
   </section>
 
-  <section>
-    <h2 class="sectitle">The board</h2>
-    <p class="status" id="board-status">Snapshot from 9 Dec 2026 — the live board may have moved on since.</p>
-
-    <div class="stats">
-      <div class="stat">
-        <span class="num" id="stat-observers">4</span>
-        <span class="lbl">Observers</span>
+  <section class="wrap">
+    <div class="stats-band">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-observers">0</div>
+        <div class="stat-label">Observers</div>
       </div>
-      <div class="stat">
-        <span class="num" id="stat-observations">6</span>
-        <span class="lbl">Observations</span>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-observations">0</div>
+        <div class="stat-label">Observations</div>
       </div>
-      <div class="stat">
-        <span class="num" id="stat-attestations">10</span>
-        <span class="lbl">Attestations</span>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-attestations">0</div>
+        <div class="stat-label">Attestations</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-coverage">0%</div>
+        <div class="stat-label">of recent observations attested</div>
       </div>
     </div>
-
-    <table id="leaderboard">
-      <thead>
-        <tr>
-          <th class="rank">#</th>
-          <th>Observer</th>
-          <th>Address</th>
-          <th class="num">Attestations</th>
-          <th class="num">Observations</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="rank">1</td>
-          <td class="obs-name">Hanjun He</td>
-          <td><span class="addr" title="g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0">g1j4nfar6c…7vv0</span></td>
-          <td class="num">4</td>
-          <td class="num">2</td>
-        </tr>
-        <tr>
-          <td class="rank">2</td>
-          <td class="obs-name">L. Wei</td>
-          <td><span class="addr" title="g1auyrv4ajfxpmmcmyz4tte0ak4aych7thgafars">g1auyrv4aj…fars</span></td>
-          <td class="num">3</td>
-          <td class="num">2</td>
-        </tr>
-        <tr>
-          <td class="rank">3</td>
-          <td class="obs-name">M. Chen</td>
-          <td><span class="addr" title="g1ylya87lfc3j02f7u8y58mjsxgff6ps6ukdgwjr">g1ylya87lf…gwjr</span></td>
-          <td class="num">2</td>
-          <td class="num">1</td>
-        </tr>
-        <tr>
-          <td class="rank">4</td>
-          <td class="obs-name">R. Diaz</td>
-          <td><span class="addr" title="g1wdveusdz68qetzth0c98zmgdft28c9r2fxzexq">g1wdveusdz…zexq</span></td>
-          <td class="num">1</td>
-          <td class="num">1</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h3 class="subhead">Recent observations</h3>
-    <ul id="observations">
-      <li>
-        <span class="obs-id">#6</span><span class="obs-cat">[soil_moisture]</span><span class="obs-title">Wheat plot 2, probe depth 20cm</span> — <span class="obs-value">21.8 % volumetric</span> · <span class="obs-att">1 attestation</span>
-      </li>
-      <li>
-        <span class="obs-id">#5</span><span class="obs-cat">[biomass]</span><span class="obs-title">Wheat plot 2, above-ground biomass at harvest</span> — <span class="obs-value">812 g/m2 dry weight</span> · <span class="obs-att">2 attestations</span>
-      </li>
-      <li>
-        <span class="obs-id">#4</span><span class="obs-cat">[soil_ph]</span><span class="obs-title">Soybean plot 3 topsoil pH</span> — <span class="obs-value">6.7 pH</span> · <span class="obs-att">2 attestations</span>
-      </li>
-      <li>
-        <span class="obs-id">#3</span><span class="obs-cat">[soil_nitrogen]</span><span class="obs-title">Soil total N, soybean plot 3 topsoil</span> — <span class="obs-value">1.82 g/kg</span> · <span class="obs-att">2 attestations</span>
-      </li>
-      <li>
-        <span class="obs-id">#2</span><span class="obs-cat">[soil_moisture]</span><span class="obs-title">Maize plot 1, probe depth 20cm</span> — <span class="obs-value">23.4 % volumetric</span> · <span class="obs-att">1 attestation</span>
-      </li>
-      <li>
-        <span class="obs-id">#1</span><span class="obs-cat">[nodule_count]</span><span class="obs-title">Soybean plot 3, week 6 nodules</span> — <span class="obs-value">47 nodules per plant</span> · <span class="obs-att">2 attestations</span>
-      </li>
-    </ul>
+    <p class="why-line">The measurements behind nitrogen-fixation research usually scatter across notebooks and chat groups. This is the shared notebook.</p>
   </section>
 
-  <section>
-    <h2 class="sectitle">How it works</h2>
-    <ol class="steps">
-      <li>
-        <span class="stepnum">1.</span>
-        <span class="term">Register</span>
-        <p>An observer registers a name and affiliation against their address. One profile per address.</p>
-      </li>
-      <li>
-        <span class="stepnum">2.</span>
-        <span class="term">Record</span>
-        <p>A reading is logged with its category, value and unit, plus a hash of the evidence behind the number: a photo, a lab sheet, a CSV file.</p>
-      </li>
-      <li>
-        <span class="stepnum">3.</span>
-        <span class="term">Attest</span>
-        <p>Other observers vouch for readings they have checked. You cannot attest your own observation, and you cannot attest the same one twice. The realm enforces both rules.</p>
-      </li>
-    </ol>
+  <div class="wrap main-grid">
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">Observations</h2>
+        <a class="section-action" href="https://onyx.testnets.gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3" target="_blank" rel="noopener">View on the live board</a>
+      </div>
+      <div id="observations"></div>
+    </section>
+
+    <aside>
+      <div class="panel">
+        <h2 class="section-title">Recent observations by category</h2>
+        <div id="category-chart"></div>
+      </div>
+      <div class="panel">
+        <h2 class="section-title">Attestations received</h2>
+        <div id="leaderboard"></div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="wrap">
+    <div class="how-strip">
+      <div class="how-grid">
+        <div>
+          <div class="step-num">1</div>
+          <div class="step-name">Register</div>
+          <p class="step-text">One profile per address. Your name and affiliation become part of the public record.</p>
+        </div>
+        <div>
+          <div class="step-num">2</div>
+          <div class="step-name">Record</div>
+          <p class="step-text">A reading is logged with category, value, unit, and a hash of the evidence behind it.</p>
+        </div>
+        <div>
+          <div class="step-num">3</div>
+          <div class="step-name">Attest</div>
+          <p class="step-text">You cannot attest your own observation or the same one twice — the realm enforces both.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2 class="sectitle">Use it from the command line</h2>
-    <pre># register
+  <section class="wrap">
+    <div class="cli-panel">
+      <div class="cli-head">
+        <h2 class="section-title">Try it from the command line</h2>
+        <button class="copy-btn" id="copy-btn" type="button">Copy register command</button>
+      </div>
+      <p class="cli-note">You need a funded testnet key first — the faucet gives free testnet GNOT for gas.</p>
+      <pre id="cmd-register"># register
 gnokey maketx call -pkgpath "gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3" \
   -func RegisterObserver -args "Hanjun He" -args "Southwest Minzu University" \
   -gas-fee 2000ugnot -gas-wanted 2000000 -chainid onyx-1 \
-  -remote https://rpc.onyx.testnets.gno.land:443 &lt;key&gt;
-
-# record an observation
+  -remote https://rpc.onyx.testnets.gno.land:443 &lt;key&gt;</pre>
+      <pre># record an observation
+# dataHash is the SHA-256 of your evidence file (example value shown)
 gnokey maketx call -pkgpath "gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3" \
   -func RecordObservation -args "nodule_count" -args "Soybean plot 3, week 6" \
-  -args "Chengdu" -args "47" -args "nodules per plant" -args "e3b0c44298fc1c149afbf4c8996fb924" \
+  -args "Chengdu" -args "47" -args "nodules per plant" -args "sha256:9f2c41aa07b3d5e81c6a04f7b29d3e58a1c4706b5d92e8f03a6c1b74d5e2098f3" \
   -gas-fee 2000ugnot -gas-wanted 2000000 -chainid onyx-1 \
   -remote https://rpc.onyx.testnets.gno.land:443 &lt;key&gt;</pre>
+    </div>
   </section>
-
 </main>
 
 <footer>
   <div class="wrap">
-    <p class="links">
-      <a href="https://onyx.testnets.gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3">Live board</a><span class="sep">·</span><a href="https://github.com/2002111hhj/fieldproof">GitHub</a><span class="sep">·</span><a href="https://youtu.be/FCEGCB1yvrI">Demo video</a>
-    </p>
-    <p class="fineprint">Built for the Gnome Tavern Hackathon on DoraHacks. Testnet only — the GNOT here is not worth anything.</p>
+    <div class="footer-links">
+      <a href="https://onyx.testnets.gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3" target="_blank" rel="noopener">Live board</a>
+      <a href="https://github.com/2002111hhj/fieldproof" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://youtu.be/FCEGCB1yvrI" target="_blank" rel="noopener">Demo video</a>
+    </div>
+    <div class="footer-note">Built for the Gnome Tavern Hackathon on DoraHacks. Testnet only — the GNOT here is not worth anything.</div>
   </div>
 </footer>
 
@@ -427,240 +351,508 @@ Attestations: 10
 ## How to use
 - `RegisterObserver(cur realm, name, affiliation string)`
 - `RecordObservation(cur realm, category, title, region, value, unit, dataHash string) int`
-- `AttestObservation(cur realm, id int, note string)`</script>
-<script>(function () {
-  'use strict';
+- `AttestObservation(cur realm, id int, note string)`
+</script>
 
-  function parseBoard(md) {
-    if (typeof md !== 'string') return null;
-    var sections = {};
-    var current = null;
-    var lines = md.split(/\r?\n/);
+<script>
+(function () {
+  "use strict";
+
+  var CATEGORY_LABELS = {
+    soil_moisture: "Soil moisture",
+    soil_nitrogen: "Soil nitrogen",
+    soil_ph: "Soil pH",
+    nodule_count: "Nodule count",
+    biomass: "Biomass",
+    other: "Other"
+  };
+
+  var REALM_PATH = "gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3";
+
+  var els = {
+    status: document.getElementById("board-status"),
+    observers: document.getElementById("stat-observers"),
+    observations: document.getElementById("stat-observations"),
+    attestations: document.getElementById("stat-attestations"),
+    coverage: document.getElementById("stat-coverage"),
+    obsContainer: document.getElementById("observations"),
+    categoryChart: document.getElementById("category-chart"),
+    leaderboard: document.getElementById("leaderboard"),
+    copyBtn: document.getElementById("copy-btn"),
+    cmdRegister: document.getElementById("cmd-register")
+  };
+
+  var firstRenderDone = false;
+  var lastStats = null;
+
+  function esc(s) {
+    return String(s == null ? "" : s);
+  }
+
+  function shortenAddr(a) {
+    var s = String(a || "");
+    if (s.length <= 14) return s;
+    return s.slice(0, 10) + "…" + s.slice(-4);
+  }
+
+  /* ---------- Markdown-ish parser ---------- */
+
+  function parseSnapshot(md) {
+    var lines = String(md || "").split(/\r?\n/);
+    var section = "";
+    var stats = { observers: 0, observations: 0, attestations: 0 };
+    var observers = [];
+    var observations = [];
+
     for (var i = 0; i < lines.length; i++) {
       var line = lines[i];
-      if (/^##\s+/.test(line)) {
-        current = line.replace(/^##\s+/, '').trim();
-        sections[current] = [];
-      } else if (current) {
-        sections[current].push(line);
+      var trimmed = line.trim();
+      if (!trimmed) continue;
+
+      var h = trimmed.match(/^##\s+(.*)$/);
+      if (h) {
+        section = h[1].trim().toLowerCase();
+        continue;
+      }
+
+      if (section === "stats") {
+        var sm = trimmed.match(/^Observers:\s*(\d+)/i);
+        if (sm) { stats.observers = parseInt(sm[1], 10); continue; }
+        sm = trimmed.match(/^Observations:\s*(\d+)/i);
+        if (sm) { stats.observations = parseInt(sm[1], 10); continue; }
+        sm = trimmed.match(/^Attestations:\s*(\d+)/i);
+        if (sm) { stats.attestations = parseInt(sm[1], 10); continue; }
+      } else if (section === "top observers") {
+        // 1. Name (g1addr) - 4 attestations, 2 observations
+        var om = trimmed.match(/^(\d+)\.\s+(.*?)\s+\((g1[a-z0-9]+)\)\s*-\s*(\d+)\s+attestations?,\s*(\d+)\s+observations?/i);
+        if (om) {
+          observers.push({
+            rank: parseInt(om[1], 10),
+            name: om[2],
+            address: om[3],
+            attestations: parseInt(om[4], 10),
+            observations: parseInt(om[5], 10)
+          });
+        }
+      } else if (section === "recent observations") {
+        // #6 [soil_moisture] Title by g1addr - 21.8 % volumetric (1 attestations)
+        var rm = trimmed.match(/^#(\d+)\s+\[([^\]]+)\]\s+(.*?)\s+by\s+(g1[a-z0-9]+)\s*-\s*(.*?)\s*\((\d+)\s+attestations?\)\s*$/i);
+        if (rm) {
+          var valueStr = rm[5];
+          var value = valueStr;
+          var unit = "";
+          var vm = valueStr.match(/^([0-9]+(?:\.[0-9]+)?)\s*(.*)$/);
+          if (vm) {
+            value = vm[1];
+            unit = vm[2].trim();
+          }
+          observations.push({
+            id: parseInt(rm[1], 10),
+            category: rm[2].trim(),
+            title: rm[3].trim(),
+            address: rm[4].trim(),
+            value: value,
+            unit: unit,
+            attestations: parseInt(rm[6], 10)
+          });
+        }
       }
     }
-    if (!sections['Stats']) return null;
-    var stats = { observers: 0, observations: 0, attestations: 0 };
-    var foundStat = false;
-    sections['Stats'].forEach(function (l) {
-      var m = /^(Observers|Observations|Attestations):\s*(\d+)/.exec(l.trim());
-      if (m) {
-        var key = m[1].toLowerCase();
-        stats[key] = parseInt(m[2], 10);
-        foundStat = true;
-      }
-    });
-    if (!foundStat) return null;
 
-    var observers = [];
-    (sections['Top Observers'] || []).forEach(function (l) {
-      var m = /^(\d+)\.\s+(.+?)\s+\((g1[a-z0-9]+)\)\s+-\s+(\d+)\s+attestations?,\s+(\d+)\s+observations?/i.exec(l.trim());
-      if (m) {
-        observers.push({
-          rank: parseInt(m[1], 10),
-          name: m[2].trim(),
-          address: m[3],
-          attestations: parseInt(m[4], 10),
-          observations: parseInt(m[5], 10)
-        });
-      }
-    });
-
-    var observations = [];
-    (sections['Recent Observations'] || []).forEach(function (l) {
-      var t = l.trim();
-      if (!/^#\d+/.test(t)) return;
-      var head = /^#(\d+)\s+\[([^\]]+)\]\s+(.*)$/.exec(t);
-      if (!head) return;
-      var id = parseInt(head[1], 10);
-      var category = head[2];
-      var rest = head[3];
-      var byMatch = /\s+by\s+(g1[a-z0-9]+)\s+-\s+/.exec(rest);
-      if (!byMatch) return;
-      var title = rest.slice(0, byMatch.index).trim();
-      var by = byMatch[1];
-      var after = rest.slice(byMatch.index + byMatch[0].length);
-      var attMatch = /\s*\((\d+)\s+attestations?\)\s*$/.exec(after);
-      if (!attMatch) return;
-      var valueUnit = after.slice(0, attMatch.index).trim();
-      var attestations = parseInt(attMatch[1], 10);
-      observations.push({
-        id: id,
-        category: category,
-        title: title,
-        by: by,
-        valueUnit: valueUnit,
-        attestations: attestations
-      });
-    });
+    // Fallbacks if stats missing
+    if (!stats.observers) stats.observers = observers.length;
+    if (!stats.observations) stats.observations = observations.length;
 
     return { stats: stats, observers: observers, observations: observations };
   }
 
-  function shortAddr(a) {
-    if (!a) return '';
-    return a.length > 16 ? a.slice(0, 10) + '\u2026' + a.slice(-4) : a;
+  function computeCoverage(stats, observations) {
+    var total = observations.length;
+    if (!total) total = stats.observations || 0;
+    if (!total) return 0;
+    var attested = 0;
+    for (var i = 0; i < observations.length; i++) {
+      if (observations[i].attestations > 0) attested++;
+    }
+    return Math.round((attested / total) * 100);
   }
 
-  function setText(id, text) {
-    var el = document.getElementById(id);
-    if (el) el.textContent = String(text);
+  /* ---------- Rendering ---------- */
+
+  function setStatusSnapshot() {
+    var t = els.status.querySelector(".status-text");
+    if (t) t.textContent = "Snapshot from 9 Dec 2026 — the live board may have moved on since.";
+    var dot = els.status.querySelector(".dot");
+    if (dot) dot.style.background = "#177245";
   }
 
-  function renderBoard(data) {
-    if (!data) return;
-    setText('stat-observers', data.stats.observers);
-    setText('stat-observations', data.stats.observations);
-    setText('stat-attestations', data.stats.attestations);
+  function setStatusLive() {
+    var t = els.status.querySelector(".status-text");
+    if (t) t.textContent = "Live from the Onyx testnet · updated just now";
+    var dot = els.status.querySelector(".dot");
+    if (dot) dot.style.background = "#177245";
+  }
 
-    var lb = document.getElementById('leaderboard');
-    if (lb) {
-      var tbody = lb.querySelector('tbody');
-      if (tbody) {
-        while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
-        data.observers.forEach(function (o) {
-          var tr = document.createElement('tr');
-          var rank = document.createElement('td');
-          rank.textContent = String(o.rank);
-          rank.className = 'rank';
-          var name = document.createElement('td');
-          name.textContent = o.name;
-          name.className = 'obs-name';
-          var addr = document.createElement('td');
-          var addrSpan = document.createElement('span');
-          addrSpan.className = 'addr';
-          addrSpan.textContent = shortAddr(o.address);
-          addrSpan.title = o.address;
-          addr.appendChild(addrSpan);
-          var att = document.createElement('td');
-          att.textContent = String(o.attestations);
-          att.className = 'num';
-          var obs = document.createElement('td');
-          obs.textContent = String(o.observations);
-          obs.className = 'num';
-          tr.appendChild(rank);
-          tr.appendChild(name);
-          tr.appendChild(addr);
-          tr.appendChild(att);
-          tr.appendChild(obs);
-          tbody.appendChild(tr);
-        });
+  function animateNumber(el, from, to, suffix, duration) {
+    var start = null;
+    function frame(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = Math.round(from + (to - from) * eased);
+      el.textContent = val + (suffix || "");
+      if (p < 1) requestAnimationFrame(frame);
+      else el.textContent = to + (suffix || "");
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function renderStats(stats, observations, animate) {
+    var coverage = computeCoverage(stats, observations);
+    var targets = [
+      { el: els.observers, to: stats.observers, suffix: "" },
+      { el: els.observations, to: stats.observations, suffix: "" },
+      { el: els.attestations, to: stats.attestations, suffix: "" },
+      { el: els.coverage, to: coverage, suffix: "%" }
+    ];
+    for (var i = 0; i < targets.length; i++) {
+      var t = targets[i];
+      if (animate) {
+        var from = 0;
+        animateNumber(t.el, from, t.to, t.suffix, 900);
+      } else {
+        t.el.textContent = t.to + t.suffix;
       }
     }
-
-    var ul = document.getElementById('observations');
-    if (ul) {
-      while (ul.firstChild) ul.removeChild(ul.firstChild);
-      data.observations.forEach(function (o) {
-        var li = document.createElement('li');
-        var sId = document.createElement('span');
-        sId.className = 'obs-id';
-        sId.textContent = '#' + o.id;
-        var sCat = document.createElement('span');
-        sCat.className = 'obs-cat';
-        sCat.textContent = '[' + o.category + ']';
-        var sTitle = document.createElement('span');
-        sTitle.className = 'obs-title';
-        sTitle.textContent = o.title;
-        var sVal = document.createElement('span');
-        sVal.className = 'obs-value';
-        sVal.textContent = o.valueUnit;
-        var sAtt = document.createElement('span');
-        sAtt.className = 'obs-att';
-        sAtt.textContent = o.attestations === 1 ? '1 attestation' : o.attestations + ' attestations';
-
-        li.appendChild(sId);
-        li.appendChild(sCat);
-        li.appendChild(sTitle);
-        li.appendChild(document.createTextNode(' \u2014 '));
-        li.appendChild(sVal);
-        li.appendChild(document.createTextNode(' \u00B7 '));
-        li.appendChild(sAtt);
-        ul.appendChild(li);
-      });
-    }
   }
 
-  function b64ToUtf8(b64) {
-    var bin = atob(b64);
-    var bytes = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    if (typeof TextDecoder !== 'undefined') {
-      return new TextDecoder('utf-8').decode(bytes);
+  function renderObservations(observations) {
+    var frag = document.createDocumentFragment();
+    // Sort newest first by id
+    var list = observations.slice().sort(function (a, b) { return b.id - a.id; });
+
+    for (var i = 0; i < list.length; i++) {
+      var o = list[i];
+      var card = document.createElement("div");
+      card.className = "obs-card";
+
+      var top = document.createElement("div");
+      top.className = "obs-top";
+
+      var chips = document.createElement("div");
+      chips.className = "obs-chips";
+
+      var chip = document.createElement("span");
+      chip.className = "chip";
+      chip.textContent = CATEGORY_LABELS[o.category] || o.category;
+      chips.appendChild(chip);
+
+      var idEl = document.createElement("span");
+      idEl.className = "obs-id";
+      idEl.textContent = "#" + o.id;
+      chips.appendChild(idEl);
+
+      top.appendChild(chips);
+
+      var ind = document.createElement("div");
+      ind.className = "att-indicator";
+      var dotsWrap = document.createElement("span");
+      dotsWrap.className = "att-dots";
+      var maxDots = Math.min(o.attestations, 5);
+      for (var d = 0; d < maxDots; d++) {
+        var dot = document.createElement("span");
+        dot.className = "att-dot";
+        dotsWrap.appendChild(dot);
+      }
+      ind.appendChild(dotsWrap);
+      var attText = document.createElement("span");
+      attText.textContent = o.attestations + (o.attestations === 1 ? " attestation" : " attestations");
+      ind.appendChild(attText);
+      top.appendChild(ind);
+      card.appendChild(top);
+
+      var valRow = document.createElement("div");
+      valRow.className = "obs-value";
+      var num = document.createElement("span");
+      num.className = "obs-num";
+      num.textContent = o.value;
+      valRow.appendChild(num);
+      if (o.unit) {
+        var unit = document.createElement("span");
+        unit.className = "obs-unit";
+        unit.textContent = o.unit;
+        valRow.appendChild(unit);
+      }
+      card.appendChild(valRow);
+
+      var title = document.createElement("div");
+      title.className = "obs-title";
+      title.textContent = o.title;
+      card.appendChild(title);
+
+      var addr = document.createElement("div");
+      addr.className = "obs-addr";
+      addr.textContent = shortenAddr(o.address);
+      addr.title = o.address;
+      card.appendChild(addr);
+
+      frag.appendChild(card);
     }
-    var out = '';
+
+    if (!list.length) {
+      var empty = document.createElement("div");
+      empty.className = "obs-title";
+      empty.style.color = "#7a857e";
+      empty.textContent = "No observations yet.";
+      frag.appendChild(empty);
+    }
+
+    els.obsContainer.innerHTML = "";
+    els.obsContainer.appendChild(frag);
+  }
+
+  function renderCategoryChart(observations) {
+    var counts = {};
+    for (var i = 0; i < observations.length; i++) {
+      var c = observations[i].category || "other";
+      counts[c] = (counts[c] || 0) + 1;
+    }
+    var rows = Object.keys(counts).map(function (k) {
+      return { category: k, count: counts[k] };
+    }).sort(function (a, b) { return b.count - a.count; });
+
+    var max = 1;
+    for (var j = 0; j < rows.length; j++) if (rows[j].count > max) max = rows[j].count;
+
+    var frag = document.createDocumentFragment();
+    for (var r = 0; r < rows.length; r++) {
+      var row = rows[r];
+      var rowEl = document.createElement("div");
+      rowEl.className = "cat-row";
+
+      var label = document.createElement("div");
+      label.className = "cat-label";
+      label.textContent = CATEGORY_LABELS[row.category] || row.category;
+      rowEl.appendChild(label);
+
+      var track = document.createElement("div");
+      track.className = "bar-track";
+      var fill = document.createElement("div");
+      fill.className = "bar-fill";
+      var pct = Math.round((row.count / max) * 100);
+      track.appendChild(fill);
+      rowEl.appendChild(track);
+
+      var count = document.createElement("div");
+      count.className = "cat-count";
+      count.textContent = row.count;
+      rowEl.appendChild(count);
+
+      frag.appendChild(rowEl);
+
+      // animate width on next frame
+      (function (f, p) {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { f.style.width = p + "%"; });
+        });
+      })(fill, pct);
+    }
+
+    if (!rows.length) {
+      var empty = document.createElement("div");
+      empty.style.fontSize = "14px";
+      empty.style.color = "#7a857e";
+      empty.textContent = "No data yet.";
+      frag.appendChild(empty);
+    }
+
+    els.categoryChart.innerHTML = "";
+    els.categoryChart.appendChild(frag);
+  }
+
+  function renderLeaderboard(observers) {
+    var list = observers.slice().sort(function (a, b) { return b.attestations - a.attestations; });
+    var max = 1;
+    for (var i = 0; i < list.length; i++) if (list[i].attestations > max) max = list[i].attestations;
+
+    var frag = document.createDocumentFragment();
+    for (var k = 0; k < list.length; k++) {
+      var o = list[k];
+      var row = document.createElement("div");
+      row.className = "lb-row";
+
+      var rank = document.createElement("div");
+      rank.className = "lb-rank";
+      rank.textContent = String(k + 1);
+      row.appendChild(rank);
+
+      var main = document.createElement("div");
+      main.className = "lb-main";
+
+      var nameRow = document.createElement("div");
+      nameRow.className = "lb-name-row";
+      var name = document.createElement("div");
+      name.className = "lb-name";
+      name.textContent = o.name;
+      nameRow.appendChild(name);
+      var meta = document.createElement("div");
+      meta.className = "lb-meta";
+      meta.textContent = o.attestations + (o.attestations === 1 ? " attestation" : " attestations") +
+        " · " + o.observations + (o.observations === 1 ? " obs" : " obs");
+      nameRow.appendChild(meta);
+      main.appendChild(nameRow);
+
+      var addr = document.createElement("div");
+      addr.className = "lb-addr";
+      addr.textContent = shortenAddr(o.address);
+      addr.title = o.address;
+      main.appendChild(addr);
+
+      var track = document.createElement("div");
+      track.className = "lb-bar-track";
+      var fill = document.createElement("div");
+      fill.className = "lb-bar-fill";
+      var pct = Math.round((o.attestations / max) * 100);
+      track.appendChild(fill);
+      main.appendChild(track);
+
+      row.appendChild(main);
+      frag.appendChild(row);
+
+      (function (f, p) {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { f.style.width = p + "%"; });
+        });
+      })(fill, pct);
+    }
+
+    if (!list.length) {
+      var empty = document.createElement("div");
+      empty.style.fontSize = "14px";
+      empty.style.color = "#7a857e";
+      empty.textContent = "No observers yet.";
+      frag.appendChild(empty);
+    }
+
+    els.leaderboard.innerHTML = "";
+    els.leaderboard.appendChild(frag);
+  }
+
+  function renderAll(data, animate) {
+    renderStats(data.stats, data.observations, animate);
+    renderObservations(data.observations);
+    renderCategoryChart(data.observations);
+    renderLeaderboard(data.observers);
+    lastStats = data.stats;
+  }
+
+  /* ---------- Load snapshot immediately ---------- */
+
+  var snapshotEl = document.getElementById("snapshot-md");
+  var snapshotMd = snapshotEl ? snapshotEl.textContent : "";
+  var snapshotData = parseSnapshot(snapshotMd);
+  renderAll(snapshotData, true);
+  firstRenderDone = true;
+  setStatusSnapshot();
+
+  /* ---------- Fetch live data ---------- */
+
+  function base64DecodeUtf8(b64) {
+    var binary = atob(b64);
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    if (typeof TextDecoder !== "undefined") {
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+    var out = "";
     for (var j = 0; j < bytes.length; j++) out += String.fromCharCode(bytes[j]);
-    try { return decodeURIComponent(escape(out)); } catch (e) { return out; }
+    return decodeURIComponent(escape(out));
   }
 
-  function extractPayload(resp) {
-    if (!resp) return null;
-    var r = resp.result && resp.result.response ? resp.result.response : null;
-    if (!r) return null;
-    if (r.ResponseBase && r.ResponseBase.Data) return r.ResponseBase.Data;
-    if (r.Data) return r.Data;
-    if (r.Value) return r.Value;
-    if (r.value) return r.value;
-    return null;
+  function tryFetchLive() {
+    var payload = {
+      jsonrpc: "2.0",
+      id: 1,
+      method: "abci_query",
+      params: {
+        path: "vm/qrender",
+        data: btoa(REALM_PATH + ":")
+      }
+    };
+
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timeout = setTimeout(function () {
+      if (controller) controller.abort();
+    }, 8000);
+
+    fetch("https://rpc.onyx.testnets.gno.land:443", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (json) {
+      var base = json && json.result && json.result.response;
+      var raw = null;
+      if (base) {
+        if (base.ResponseBase && base.ResponseBase.Data) raw = base.ResponseBase.Data;
+        else if (base.Data) raw = base.Data;
+        else if (base.Value) raw = base.Value;
+        else if (base.value) raw = base.value;
+      }
+      if (!raw) throw new Error("No data field");
+      var decoded = base64DecodeUtf8(raw);
+      var data = parseSnapshot(decoded);
+      if (!data.observations.length && !data.observers.length) throw new Error("Empty render");
+      renderAll(data, false);
+      setStatusLive();
+    }).catch(function () {
+      // keep snapshot
+      if (!firstRenderDone) {
+        renderAll(snapshotData, true);
+      }
+      setStatusSnapshot();
+    }).then(function () {
+      clearTimeout(timeout);
+    });
   }
 
-  function setStatus(txt) {
-    var el = document.getElementById('board-status');
-    if (el) el.textContent = txt;
-  }
+  tryFetchLive();
 
-  var SNAPSHOT_MSG = 'Snapshot from 9 Dec 2026 \u2014 the live board may have moved on since.';
-  var LIVE_MSG = 'Live from the Onyx testnet \u00B7 updated just now';
+  /* ---------- Copy button ---------- */
 
-  function liveFetch() {
-    try {
-      var plain = 'gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3:';
-      var b64 = btoa(plain);
-      var body = JSON.stringify({
-        jsonrpc: '2.0',
-        id: 1,
-        method: 'abci_query',
-        params: { path: 'vm/qrender', data: b64 }
-      });
-      fetch('https://rpc.onyx.testnets.gno.land:443', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: body
-      }).then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      }).then(function (json) {
-        var payload = extractPayload(json);
-        if (!payload) throw new Error('no payload');
-        var text = b64ToUtf8(payload);
-        var parsed = parseBoard(text);
-        if (!parsed) throw new Error('parse failed');
-        renderBoard(parsed);
-        setStatus(LIVE_MSG);
-      }).catch(function () {
-        setStatus(SNAPSHOT_MSG);
-      });
-    } catch (e) {
-      setStatus(SNAPSHOT_MSG);
+  els.copyBtn.addEventListener("click", function () {
+    var text = els.cmdRegister.textContent;
+    function done() {
+      var prev = "Copy register command";
+      els.copyBtn.textContent = "Copied";
+      els.copyBtn.classList.add("copied");
+      setTimeout(function () {
+        els.copyBtn.textContent = prev;
+        els.copyBtn.classList.remove("copied");
+      }, 1600);
     }
-  }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  });
 
-  function init() {
-    try { liveFetch(); } catch (e) { setStatus(SNAPSHOT_MSG); }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    done();
   }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-})();</script>
-
+})();
+</script>
 </body>
 </html>
