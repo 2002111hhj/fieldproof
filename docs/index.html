@@ -299,14 +299,14 @@
       <p class="cli-note">You need a funded testnet key first — the faucet gives free testnet GNOT for gas.</p>
       <pre id="cmd-register"># register
 gnokey maketx call -pkgpath "gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3" \
-  -func RegisterObserver -args "Hanjun He" -args "Southwest Minzu University" \
+  -func RegisterObserver -args "AZU" -args "Independent" \
   -gas-fee 2000ugnot -gas-wanted 2000000 -chainid onyx-1 \
   -remote https://rpc.onyx.testnets.gno.land:443 &lt;key&gt;</pre>
       <pre># record an observation
 # dataHash is the SHA-256 of your evidence file (example value shown)
 gnokey maketx call -pkgpath "gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3" \
   -func RecordObservation -args "nodule_count" -args "Soybean plot 3, week 6" \
-  -args "Chengdu" -args "47" -args "nodules per plant" -args "sha256:9f2c41aa07b3d5e81c6a04f7b29d3e58a1c4706b5d92e8f03a6c1b74d5e2098f3" \
+  -args "Field site A" -args "47" -args "nodules per plant" -args "sha256:9f2c41aa07b3d5e81c6a04f7b29d3e58a1c4706b5d92e8f03a6c1b74d5e2098f3" \
   -gas-fee 2000ugnot -gas-wanted 2000000 -chainid onyx-1 \
   -remote https://rpc.onyx.testnets.gno.land:443 &lt;key&gt;</pre>
     </div>
@@ -335,7 +335,7 @@ Observations: 6
 Attestations: 10
 
 ## Top Observers
-1. Hanjun He (g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0) - 4 attestations, 2 observations
+1. AZU (g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0) - 4 attestations, 2 observations
 2. L. Wei (g1auyrv4ajfxpmmcmyz4tte0ak4aych7thgafars) - 3 attestations, 2 observations
 3. M. Chen (g1ylya87lfc3j02f7u8y58mjsxgff6ps6ukdgwjr) - 2 attestations, 1 observations
 4. R. Diaz (g1wdveusdz68qetzth0c98zmgdft28c9r2fxzexq) - 1 attestations, 1 observations
