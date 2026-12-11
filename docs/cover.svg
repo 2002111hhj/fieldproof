@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="FieldProof cover: field measurements on the record, live on the Onyx testnet">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="64" y="64" width="20" height="20" fill="#177245"/>
+  <text x="96" y="81" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1a1d1a">FieldProof</text>
+
+  <text x="64" y="220" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="54" font-weight="600" fill="#141714">Field measurements,</text>
+  <text x="64" y="284" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="54" font-weight="600" fill="#141714">on the record.</text>
+  <text x="64" y="336" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" fill="#5b615b">Soil and crop readings logged on Gno.land, attested by other observers.</text>
+
+  <line x1="64" y1="392" x2="1136" y2="392" stroke="#e4e7e4" stroke-width="1"/>
+
+  <text x="64" y="452" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="72" font-weight="600" fill="#141714">4</text>
+  <text x="64" y="480" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" fill="#5b615b">Observers</text>
+
+  <text x="232" y="452" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="72" font-weight="600" fill="#141714">7</text>
+  <text x="232" y="480" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" fill="#5b615b">Observations</text>
+
+  <text x="432" y="452" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="72" font-weight="600" fill="#141714">12</text>
+  <text x="432" y="480" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" fill="#5b615b">Attestations</text>
+
+  <text x="680" y="408" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#141714">Observations by category</text>
+
+  <g font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16">
+    <text x="680" y="440" fill="#3d423d">Nodule count</text>
+    <text x="888" y="440" fill="#5b615b">2</text>
+    <rect x="912" y="428" width="224" height="12" rx="2" fill="#e9ece9"/>
+    <rect x="912" y="428" width="224" height="12" rx="2" fill="#177245"/>
+
+    <text x="680" y="472" fill="#3d423d">Soil moisture</text>
+    <text x="888" y="472" fill="#5b615b">2</text>
+    <rect x="912" y="460" width="224" height="12" rx="2" fill="#e9ece9"/>
+    <rect x="912" y="460" width="224" height="12" rx="2" fill="#177245"/>
+
+    <text x="680" y="504" fill="#3d423d">Soil nitrogen</text>
+    <text x="888" y="504" fill="#5b615b">1</text>
+    <rect x="912" y="492" width="224" height="12" rx="2" fill="#e9ece9"/>
+    <rect x="912" y="492" width="112" height="12" rx="2" fill="#177245"/>
+
+    <text x="680" y="536" fill="#3d423d">Soil pH</text>
+    <text x="888" y="536" fill="#5b615b">1</text>
+    <rect x="912" y="524" width="224" height="12" rx="2" fill="#e9ece9"/>
+    <rect x="912" y="524" width="112" height="12" rx="2" fill="#177245"/>
+
+    <text x="680" y="568" fill="#3d423d">Biomass</text>
+    <text x="888" y="568" fill="#5b615b">1</text>
+    <rect x="912" y="556" width="224" height="12" rx="2" fill="#e9ece9"/>
+    <rect x="912" y="556" width="112" height="12" rx="2" fill="#177245"/>
+  </g>
+
+  <text x="64" y="602" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#5b615b">Live on the Onyx testnet · gno.land/r/.../fieldproof/v3</text>
+</svg>

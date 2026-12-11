@@ -1,8 +1,14 @@
 # FieldProof
 
-A field-observation registry on Gno.land, built for the Gnome Tavern Hackathon.
+**Field measurements, on the record.** Soil and crop readings logged on Gno.land, attested by other observers — 4 observers, 7 observations, 12 attestations live on the Onyx testnet (12 Dec 2026).
 
-**Showcase page:** https://2002111hhj.github.io/fieldproof/ — the live board in a readable page (stats, leaderboard, latest observations, pulled from the chain).
+![FieldProof cover: 4 observers, 7 observations, 12 attestations, observations by category](docs/cover.svg)
+
+- **Showcase:** https://2002111hhj.github.io/fieldproof/
+- **Live board:** https://onyx.testnets.gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3
+- **Demo video:** https://youtu.be/FCEGCB1yvrI
+
+A field-observation registry on Gno.land, built for the Gnome Tavern Hackathon.
 
 ## Why this exists
 
@@ -22,6 +28,8 @@ No tokens, no custody, no fees. It is a registry, not a market.
 ## Layout
 
 - `realm/fieldproof.gno` — the realm (all state and rules)
+- `docs/index.html` — showcase page (live board fetch with a labelled snapshot fallback)
+- `docs/cover.svg` — cover image with current on-chain numbers
 - `realm/fieldproof_test.gno` — unit tests covering registration, recording, attestation rules and the board views
 
 ## Run the tests
@@ -60,7 +68,7 @@ gnokey maketx call -pkgpath "gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0
 # record an observation
 gnokey maketx call -pkgpath "gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3" \
   -func RecordObservation -args "nodule_count" -args "Soybean plot 3, week 6" \
-  -args "Field site A" -args "47" -args "nodules per plant" -args "e3b0c44298fc1c149afbf4c8996fb924" \
+  -args "Chengdu" -args "47" -args "nodules per plant" -args "e3b0c44298fc1c149afbf4c8996fb924" \
   -gas-fee 2000ugnot -gas-wanted 2000000 -chainid onyx-1 \
   -remote https://rpc.onyx.testnets.gno.land:443 <key>
 ```
