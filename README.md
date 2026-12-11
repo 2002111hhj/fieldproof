@@ -53,14 +53,14 @@ gnokey maketx addpkg \
 ```sh
 # register
 gnokey maketx call -pkgpath "gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3" \
-  -func RegisterObserver -args "Hanjun He" -args "Southwest Minzu University" \
+  -func RegisterObserver -args "AZU" -args "Independent" \
   -gas-fee 2000ugnot -gas-wanted 2000000 -chainid onyx-1 \
   -remote https://rpc.onyx.testnets.gno.land:443 <key>
 
 # record an observation
 gnokey maketx call -pkgpath "gno.land/r/g1j4nfar6caugqaf7jw3zcewpytkj0rghsu07vv0/fieldproof/v3" \
   -func RecordObservation -args "nodule_count" -args "Soybean plot 3, week 6" \
-  -args "Chengdu" -args "47" -args "nodules per plant" -args "e3b0c44298fc1c149afbf4c8996fb924" \
+  -args "Field site A" -args "47" -args "nodules per plant" -args "e3b0c44298fc1c149afbf4c8996fb924" \
   -gas-fee 2000ugnot -gas-wanted 2000000 -chainid onyx-1 \
   -remote https://rpc.onyx.testnets.gno.land:443 <key>
 ```
